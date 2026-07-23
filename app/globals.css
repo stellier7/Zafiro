@@ -1,26 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Zafiro Color System */
+  --zf-graphite: #232326;
+  --zf-charcoal-deep: #17171A;
+  --zf-sapphire: #24425F;
+  --zf-stone: #B9B4AC;
+  --zf-white: #F6F4F0;
+  
+  /* Semantic tokens */
+  --background: var(--zf-graphite);
+  --foreground: var(--zf-white);
+  --accent: var(--zf-sapphire);
+  --muted: var(--zf-stone);
+  --deep: var(--zf-charcoal-deep);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Colors */
+  --color-graphite: #232326;
+  --color-charcoal-deep: #17171A;
+  --color-sapphire: #24425F;
+  --color-stone: #B9B4AC;
+  --color-white: #F6F4F0;
+  
+  /* Typography */
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--zf-graphite);
+  color: var(--zf-white);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography base */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* Material close-up reveal animation */
+@keyframes materialReveal {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate(1%, 1%);
+  }
+}
+
+.material-reveal {
+  transition: transform 3s ease-in-out;
+}
+
+.material-reveal:hover,
+.material-reveal.in-view {
+  animation: materialReveal 3s ease-in-out forwards;
 }
