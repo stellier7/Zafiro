@@ -7,121 +7,80 @@ export function About() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  const fadeInUp = {
-    initial: { opacity: 0, y: 40 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
-  };
-
   return (
     <section 
       ref={ref}
-      className="py-24 md:py-32 lg:py-40 bg-white relative overflow-hidden"
+      className="py-32 md:py-48 bg-white relative overflow-hidden"
     >
-      {/* Subtle texture overlay */}
       <div className="absolute inset-0 opacity-[0.02] bg-[radial-gradient(circle_at_50%_50%,#000_1px,transparent_1px)] bg-[length:32px_32px]" />
 
-      <div className="relative max-w-6xl mx-auto px-6 md:px-8">
+      <div className="relative max-w-7xl mx-auto px-6 md:px-12">
         {/* Section label */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16 md:mb-20"
+          className="text-center mb-20 md:mb-32"
         >
-          <span className="inline-block text-sm font-medium text-slate-light uppercase tracking-wider px-4 py-2 bg-off-white rounded-full">
-            La marca
+          <span className="inline-block text-xs font-medium text-slate-light uppercase tracking-[0.2em] px-5 py-2.5 bg-off-white/80 rounded-full">
+            Excelencia
           </span>
         </motion.div>
 
-        {/* Main content grid */}
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-          {/* Text content */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-8"
-          >
-            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-charcoal leading-[1.05]">
-              Más que materiales,
-              <br />
-              creamos experiencias
-            </h2>
-            
-            <div className="space-y-6 text-lg md:text-xl text-slate-light leading-relaxed">
-              <p>
-                Zafiro es el punto de encuentro entre visión arquitectónica y materialidad excepcional.
-              </p>
-              
-              <p>
-                Cada colección es seleccionada por su capacidad de perdurar en el tiempo, 
-                tanto en estética como en resistencia técnica.
-              </p>
-              
-              <p className="text-slate font-medium">
-                Acompañamos cada proyecto con el mismo nivel de dedicación, 
-                desde la conceptualización hasta la instalación final.
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Stats cards with 3D depth */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="grid grid-cols-2 gap-4 md:gap-6"
-          >
-            {[
-              { value: "15+", label: "Años de experiencia" },
-              { value: "1000+", label: "Proyectos completados" },
-              { value: "9", label: "Colecciones exclusivas" },
-              { value: "100%", label: "Compromiso con calidad" }
-            ].map((stat, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.3 + index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="material-card p-8 hover:shadow-xl"
-              >
-                <div className="space-y-3">
-                  <div className="text-4xl md:text-5xl font-display font-semibold text-charcoal tracking-tight">
-                    {stat.value}
-                  </div>
-                  <div className="text-sm md:text-base text-slate-light leading-snug">
-                    {stat.label}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-
-        {/* Brand values - minimal cards */}
+        {/* Stat cards - card-focused, minimal text */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-24 md:mt-32 grid md:grid-cols-3 gap-6 md:gap-8"
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-32"
         >
           {[
-            { title: "Calidad sin concesiones", desc: "Materiales seleccionados por su excepcionalidad técnica y estética" },
-            { title: "Asesoría especializada", desc: "Acompañamiento experto en cada etapa del proyecto" },
-            { title: "Visión arquitectónica", desc: "Entendemos el lenguaje del diseño y la construcción" }
+            { value: "15+", label: "Años" },
+            { value: "1000+", label: "Proyectos" },
+            { value: "9", label: "Colecciones" },
+            { value: "100%", label: "Calidad" }
+          ].map((stat, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.1 + index * 0.05, ease: [0.16, 1, 0.3, 1] }}
+              className="group bg-off-white hover:bg-white rounded-[24px] p-8 md:p-10 transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
+            >
+              <div className="space-y-3">
+                <div className="text-[clamp(2.5rem,5vw,4rem)] font-display font-semibold text-charcoal tracking-[-0.02em] leading-none">
+                  {stat.value}
+                </div>
+                <div className="text-sm text-slate-light">
+                  {stat.label}
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* Value cards - more cards, less text */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="grid md:grid-cols-3 gap-4 md:gap-6"
+        >
+          {[
+            { icon: "◆", title: "Calidad superior" },
+            { icon: "◆", title: "Asesoría experta" },
+            { icon: "◆", title: "Visión arquitectónica" }
           ].map((value, index) => (
             <div
               key={index}
-              className="group p-8 bg-off-white hover:bg-white rounded-[20px] transition-all duration-300 hover:shadow-lg"
+              className="group p-10 bg-off-white hover:bg-gradient-to-br hover:from-white hover:to-off-white rounded-[28px] transition-all duration-500 hover:shadow-lg"
             >
-              <div className="w-12 h-12 mb-6 bg-charcoal/5 group-hover:bg-charcoal/10 rounded-[12px] transition-colors duration-300" />
-              <h3 className="text-xl font-display font-medium text-charcoal mb-3">
+              <div className="text-4xl text-charcoal/10 group-hover:text-charcoal/20 transition-colors duration-500 mb-6">
+                {value.icon}
+              </div>
+              <h3 className="text-xl font-display font-medium text-charcoal tracking-tight">
                 {value.title}
               </h3>
-              <p className="text-slate-light leading-relaxed">
-                {value.desc}
-              </p>
             </div>
           ))}
         </motion.div>

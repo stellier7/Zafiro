@@ -52,7 +52,10 @@
   --font-body: 'Inter', system-ui, sans-serif;
   
   /* Spacing */
-  --spacing-section: clamp(80px, 12vw, 160px);
+  --spacing-section: clamp(120px, 16vw, 200px);
+  --spacing-xl: clamp(80px, 12vw, 120px);
+  --spacing-lg: clamp(48px, 8vw, 80px);
+  --spacing-md: clamp(32px, 6vw, 48px);
 }
 
 * {
