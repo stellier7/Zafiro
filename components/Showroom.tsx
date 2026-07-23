@@ -6,75 +6,74 @@ import { siteConfig } from "@/config/site";
 
 export function Showroom() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "-150px" });
   const { showroom } = siteConfig;
 
   return (
     <section 
       ref={ref}
       id="showroom"
-      className="py-32 md:py-48 bg-white relative overflow-hidden"
+      className="py-24 md:py-40 bg-gradient-to-b from-white to-off-white relative overflow-hidden"
     >
-      <div className="absolute inset-0 opacity-[0.015] bg-[radial-gradient(circle_at_30%_50%,#000_1px,transparent_1px)] bg-[length:40px_40px]" />
+      <div className="absolute inset-0 opacity-[0.015] bg-[radial-gradient(circle_at_30%_50%,#000_2px,transparent_2px)] bg-[length:64px_64px]" />
 
-      <div className="relative max-w-7xl mx-auto px-6 md:px-12">
-        {/* Section header */}
+      <div className="relative max-w-6xl mx-auto px-8 md:px-16">
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center mb-20 md:mb-32 space-y-8"
+          className="text-center mb-20 md:mb-28"
         >
-          <span className="inline-block text-xs font-medium text-slate-light uppercase tracking-[0.2em] px-5 py-2.5 bg-off-white/80 rounded-full">
-            Showroom
-          </span>
-          
-          <h2 className="font-display text-[clamp(2.5rem,6vw,5rem)] font-semibold tracking-[-0.02em] text-charcoal leading-[1] max-w-3xl mx-auto">
-            Vive los materiales
+          <h2 className="font-display text-[clamp(2.5rem,6vw,5rem)] font-semibold tracking-[-0.02em] text-charcoal leading-[1] mb-6">
+            Visita el showroom
           </h2>
+          <p className="text-lg text-slate-light">
+            Descubre texturas y acabados en persona
+          </p>
         </motion.div>
 
-        {/* Content grid */}
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start mb-20">
-          {/* Imagery */}
+        {/* Content */}
+        <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-start">
+          {/* Imagery - takes up 3 columns */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-5"
+            className="lg:col-span-3 space-y-6"
           >
             {/* Main image */}
-            <div className="relative aspect-[4/3] rounded-[36px] overflow-hidden bg-gradient-to-br from-stone-light/20 via-white to-off-white shadow-xl">
+            <div className="relative aspect-[16/10] rounded-[40px] overflow-hidden bg-gradient-to-br from-stone-light/15 via-white to-off-white shadow-xl">
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-24 h-24 bg-charcoal/5 rounded-[20px]" />
+                <div className="w-28 h-28 bg-charcoal/5 rounded-[24px]" />
               </div>
             </div>
 
             {/* Secondary images */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-5">
               {[1, 2].map((i) => (
-                <div key={i} className="aspect-[4/3] rounded-[24px] overflow-hidden bg-gradient-to-br from-off-white to-stone-light/30 shadow-md">
+                <div key={i} className="aspect-[4/3] rounded-[28px] overflow-hidden bg-gradient-to-br from-off-white to-stone-light/20 shadow-md">
                   <div className="w-full h-full flex items-center justify-center">
-                    <div className="w-16 h-16 bg-charcoal/5 rounded-[16px]" />
+                    <div className="w-20 h-20 bg-charcoal/5 rounded-[20px]" />
                   </div>
                 </div>
               ))}
             </div>
           </motion.div>
 
-          {/* Info cards */}
+          {/* Info - takes up 2 columns */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-5"
+            className="lg:col-span-2 space-y-8"
           >
-            {/* Location card */}
-            <div className="bg-off-white/80 rounded-[28px] p-8 space-y-6">
-              <div className="space-y-3">
-                <div className="text-xs uppercase tracking-[0.15em] text-slate-light font-medium">
-                  Ubicación
-                </div>
+            {/* Location */}
+            <div className="space-y-4">
+              <div className="text-xs uppercase tracking-[0.2em] text-slate-light font-medium">
+                Ubicación
+              </div>
+              <div className="space-y-2">
                 <h3 className="font-display text-2xl font-medium text-charcoal tracking-tight">
                   {showroom.name}
                 </h3>
@@ -82,15 +81,21 @@ export function Showroom() {
                   {showroom.address}
                 </p>
               </div>
+            </div>
 
-              <div className="space-y-2 pt-4 border-t border-stone-light/30 text-slate text-sm">
+            {/* Hours */}
+            <div className="space-y-4 pt-6 border-t border-stone-light/30">
+              <div className="text-xs uppercase tracking-[0.2em] text-slate-light font-medium">
+                Horario
+              </div>
+              <div className="space-y-2 text-slate text-sm">
                 <p>{showroom.hours.weekdays}</p>
                 <p>{showroom.hours.saturday}</p>
               </div>
             </div>
 
-            {/* CTAs */}
-            <div className="space-y-3">
+            {/* CTA */}
+            <div className="pt-6">
               <a
                 href={`https://wa.me/${siteConfig.whatsapp.number.replace(/\D/g, '')}?text=${encodeURIComponent('Agendar visita showroom')}`}
                 className="flex items-center justify-center gap-2.5 w-full px-8 py-5 bg-charcoal text-white text-[15px] font-medium tracking-[-0.01em] shadow-lg hover:shadow-xl hover:bg-slate-dark transition-all duration-300 rounded-full"
@@ -100,42 +105,9 @@ export function Showroom() {
                 </svg>
                 Agendar visita
               </a>
-              
-              <a
-                href={`https://www.google.com/maps?q=${showroom.coordinates.lat},${showroom.coordinates.lng}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2.5 w-full px-8 py-5 bg-white text-charcoal text-[15px] font-medium tracking-[-0.01em] border border-stone-light hover:border-charcoal/30 hover:bg-off-white transition-all duration-300 rounded-full"
-              >
-                Google Maps
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-                  <path d="M6 12L10 8L6 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </a>
             </div>
           </motion.div>
         </div>
-
-        {/* Map */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <div className="relative aspect-[21/9] rounded-[36px] overflow-hidden bg-gradient-to-br from-stone-light/20 via-white to-off-white shadow-xl">
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-center space-y-3">
-                <div className="w-16 h-16 mx-auto bg-charcoal/5 rounded-[16px] flex items-center justify-center">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                    <circle cx="12" cy="10" r="3"/>
-                  </svg>
-                </div>
-                <p className="text-sm text-slate-light font-medium">Mapa interactivo</p>
-              </div>
-            </div>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

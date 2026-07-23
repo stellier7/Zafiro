@@ -4,94 +4,78 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 export function Hero() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({
-        x: (e.clientX / window.innerWidth - 0.5) * 20,
-        y: (e.clientY / window.innerHeight - 0.5) * 20,
-      });
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-off-white via-white to-off-white">
-      {/* Subtle parallax background */}
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-white via-off-white to-white">
+      {/* Parallax background pattern */}
       <motion.div
-        className="absolute inset-0 opacity-5"
+        className="absolute inset-0 opacity-[0.03]"
         style={{
-          backgroundImage: "radial-gradient(circle at 50% 50%, #404040 1px, transparent 1px)",
-          backgroundSize: "50px 50px",
+          backgroundImage: "radial-gradient(circle at 50% 50%, #404040 1.5px, transparent 1.5px)",
+          backgroundSize: "48px 48px",
+          transform: `translateY(${scrollY * 0.5}px)`,
         }}
-        animate={{
-          x: mousePosition.x * 0.5,
-          y: mousePosition.y * 0.5,
-        }}
-        transition={{ type: "spring", stiffness: 50, damping: 30 }}
       />
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-32 md:py-48">
-        <div className="text-center space-y-16 md:space-y-20">
-          {/* Main headline */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-8"
-          >
-            <h1 className="font-display text-[clamp(3rem,8vw,7rem)] font-semibold tracking-[-0.02em] text-charcoal leading-[0.95]">
-              Espacios que
-              <br />
-              cuentan historias
-            </h1>
-            
-            <p className="text-[clamp(1rem,2vw,1.5rem)] text-slate-light max-w-2xl mx-auto leading-relaxed font-light">
-              Acabados arquitectónicos excepcionales
-            </p>
-          </motion.div>
+      <div className="relative z-10 max-w-6xl mx-auto px-8 md:px-16 py-20">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center space-y-10"
+        >
+          {/* Headline */}
+          <h1 className="font-display text-[clamp(3.5rem,9vw,8rem)] font-semibold tracking-[-0.03em] text-charcoal leading-[0.95]">
+            Cerámica
+            <br />
+            excepcional
+          </h1>
 
-          {/* CTAs - refined and minimal */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col sm:flex-row gap-3 justify-center items-center"
-          >
-            <a
-              href="#collections"
-              className="group relative px-10 py-5 bg-charcoal text-white text-[15px] font-medium tracking-[-0.01em] overflow-hidden transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] rounded-full"
-            >
-              Explorar colecciones
-            </a>
-            
-            <a
-              href="#showroom"
-              className="px-10 py-5 bg-transparent text-charcoal text-[15px] font-medium tracking-[-0.01em] border border-stone-light hover:border-charcoal/30 hover:bg-off-white transition-all duration-300 rounded-full"
-            >
-              Visitar showroom
-            </a>
-          </motion.div>
-        </div>
+          {/* Subheadline */}
+          <p className="text-[clamp(1.125rem,2.5vw,1.75rem)] text-slate-light font-light leading-relaxed max-w-2xl mx-auto">
+            Acabados arquitectónicos que transforman espacios
+          </p>
+        </motion.div>
 
-        {/* Floating material card */}
+        {/* Visual element with parallax */}
         <motion.div
           initial={{ opacity: 0, y: 60 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-32 md:mt-40"
+          transition={{ duration: 1.2, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-24 md:mt-32"
+          style={{ transform: `translateY(${scrollY * -0.1}px)` }}
         >
-          <div className="relative max-w-6xl mx-auto">
+          <div className="relative max-w-5xl mx-auto">
+            {/* Ambient glow */}
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-slate/5 to-transparent blur-3xl" />
             
-            <div className="relative bg-white rounded-[40px] p-1.5 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.12)] overflow-hidden">
-              <div className="aspect-[21/9] bg-gradient-to-br from-stone-light/30 via-off-white to-stone-light/30 rounded-[36px] flex items-center justify-center">
-                <div className="text-center space-y-4">
-                  <div className="w-20 h-20 mx-auto bg-charcoal/5 rounded-[16px]" />
-                  <p className="text-sm text-slate-light font-medium">Material showcase</p>
+            {/* Main visual card */}
+            <div className="relative bg-white/80 backdrop-blur-sm rounded-[48px] p-2 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1)] overflow-hidden">
+              <div className="aspect-[21/9] bg-gradient-to-br from-stone-light/20 via-white to-stone/10 rounded-[44px] flex items-center justify-center relative overflow-hidden">
+                {/* Subtle animated gradient */}
+                <motion.div
+                  className="absolute inset-0 opacity-30"
+                  animate={{
+                    background: [
+                      "radial-gradient(circle at 20% 50%, #d4d4d4 0%, transparent 50%)",
+                      "radial-gradient(circle at 80% 50%, #d4d4d4 0%, transparent 50%)",
+                      "radial-gradient(circle at 20% 50%, #d4d4d4 0%, transparent 50%)",
+                    ],
+                  }}
+                  transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+                />
+                
+                <div className="relative text-center space-y-4">
+                  <div className="w-24 h-24 mx-auto bg-charcoal/5 rounded-[24px]" />
+                  <p className="text-sm text-slate-light font-medium">Cerámica premium</p>
                 </div>
               </div>
             </div>
@@ -103,15 +87,15 @@ export function Hero() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.2 }}
-        className="absolute bottom-12 left-1/2 -translate-x-1/2"
+        transition={{ duration: 1, delay: 1.5 }}
+        className="absolute bottom-16 left-1/2 -translate-x-1/2"
       >
         <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-          className="w-6 h-10 border-2 border-stone-light rounded-full flex justify-center pt-2"
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          className="w-6 h-10 border-2 border-stone-light rounded-full flex justify-center pt-2.5"
         >
-          <div className="w-1 h-2 bg-slate-light rounded-full" />
+          <div className="w-1 h-2.5 bg-slate-light rounded-full" />
         </motion.div>
       </motion.div>
     </section>
