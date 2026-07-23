@@ -2,32 +2,57 @@
 @import "tailwindcss";
 
 :root {
-  /* Zafiro Color System */
-  --zf-graphite: #232326;
-  --zf-charcoal-deep: #17171A;
-  --zf-sapphire: #24425F;
-  --zf-stone: #B9B4AC;
-  --zf-white: #F6F4F0;
+  /* Premium Grey Palette - Polished concrete to slate */
+  --zf-charcoal: #1a1a1a;
+  --zf-slate-dark: #2d2d2d;
+  --zf-slate: #404040;
+  --zf-slate-light: #6b6b6b;
+  --zf-stone: #a8a8a8;
+  --zf-stone-light: #d4d4d4;
+  --zf-off-white: #f5f5f5;
+  --zf-white: #ffffff;
   
   /* Semantic tokens */
-  --background: var(--zf-graphite);
-  --foreground: var(--zf-white);
-  --accent: var(--zf-sapphire);
-  --muted: var(--zf-stone);
-  --deep: var(--zf-charcoal-deep);
+  --background: var(--zf-off-white);
+  --foreground: var(--zf-charcoal);
+  --surface: var(--zf-white);
+  --muted: var(--zf-stone-light);
+  --border: var(--zf-stone);
+  
+  /* Spacing & Radius */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  
+  /* Shadows - Layered depth */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.15);
+  
+  /* Ambient shadow for 3D depth */
+  --shadow-ambient: 0 30px 60px -15px rgb(0 0 0 / 0.12), 0 0 40px -10px rgb(0 0 0 / 0.06);
 }
 
 @theme inline {
-  /* Colors */
-  --color-graphite: #232326;
-  --color-charcoal-deep: #17171A;
-  --color-sapphire: #24425F;
-  --color-stone: #B9B4AC;
-  --color-white: #F6F4F0;
+  /* Premium Grey Colors */
+  --color-charcoal: #1a1a1a;
+  --color-slate-dark: #2d2d2d;
+  --color-slate: #404040;
+  --color-slate-light: #6b6b6b;
+  --color-stone: #a8a8a8;
+  --color-stone-light: #d4d4d4;
+  --color-off-white: #f5f5f5;
+  --color-white: #ffffff;
   
   /* Typography */
   --font-display: 'Fraunces', serif;
   --font-body: 'Inter', system-ui, sans-serif;
+  
+  /* Spacing */
+  --spacing-section: clamp(80px, 12vw, 160px);
 }
 
 * {
@@ -44,8 +69,8 @@ body {
 }
 
 body {
-  background: var(--zf-graphite);
-  color: var(--zf-white);
+  background: var(--zf-off-white);
+  color: var(--zf-charcoal);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -59,21 +84,45 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.02em;
 }
 
-/* Material close-up reveal animation */
-@keyframes materialReveal {
-  0% {
-    transform: scale(1) translate(0, 0);
-  }
-  100% {
-    transform: scale(1.08) translate(1%, 1%);
-  }
+/* Smooth scroll reveal animations */
+.reveal-fade {
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
 }
 
-.material-reveal {
-  transition: transform 3s ease-in-out;
+.reveal-fade.visible {
+  opacity: 1;
 }
 
-.material-reveal:hover,
-.material-reveal.in-view {
-  animation: materialReveal 3s ease-in-out forwards;
+/* Premium hover states - subtle scale + shadow lift */
+.hover-lift {
+  transition: transform 300ms ease-out, box-shadow 300ms ease-out;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: var(--shadow-2xl);
+}
+
+/* Ambient glow for material cards */
+.material-card {
+  background: var(--zf-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  transition: all 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.material-card:hover {
+  box-shadow: var(--shadow-ambient);
+  transform: translateY(-8px);
+}
+
+/* Parallax container */
+.parallax-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.parallax-layer {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
